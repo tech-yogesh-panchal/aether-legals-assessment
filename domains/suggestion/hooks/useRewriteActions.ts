@@ -59,6 +59,7 @@ export const useRewriteActions = (editor: Editor | null) => {
         surroundingContext,
       });
 
+      if (editor.isDestroyed) return;
       store.resolveSuggestion(id, rewrittenText);
 
       editor
@@ -87,6 +88,7 @@ export const useRewriteActions = (editor: Editor | null) => {
         error instanceof Error ? error.message : "Something went wrong.",
       );
 
+      if (editor.isDestroyed) return;
       editor
         .chain()
         .focus()
