@@ -33,7 +33,7 @@ export const FloatingToolbar = ({
     setPrompt("");
 
     if (suggestion?.state.status === "error") dismissError();
-  }, [hasSelection, prompt, suggestion, dismissError]);
+  }, [hasSelection, suggestion, dismissError]);
 
   const isLoading = suggestion?.state.status === "loading";
   const errorState =
