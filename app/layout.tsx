@@ -33,7 +33,7 @@ export default function RootLayout({
           <span className="text-sm font-semibold tracking-tight text-slate-900">
             Legal Studio
           </span>
-          <span className="text-xs text-slate-400">
+          <span className="text-sm text-slate-500">
             Select any text to apply edits
           </span>
         </header>
