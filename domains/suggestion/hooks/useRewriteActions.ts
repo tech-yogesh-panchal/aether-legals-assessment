@@ -83,25 +83,21 @@ export const useRewriteActions = (editor: Editor | null) => {
         })
         .run();
     } catch (error) {
+      if (!editor.isDestroyed) {
+        editor
+          .chain()
+          .command(({ tr, state }) => {
+            tr.removeMark(range.from, range.to, state.schema.marks.pendingMark);
+            tr.setMeta("addToHistory", false);
+            return true;
+          })
+          .run();
+      }
+
       store.failSuggestion(
         id,
         error instanceof Error ? error.message : "Something went wrong.",
       );
-
-      if (editor.isDestroyed) return;
-      editor
-        .chain()
-        .focus()
-        .command(({ tr, state }) => {
-          tr.removeMark(
-            range.from,
-            range.to,
-            state.schema.marks.pendingMark,
-          );
-          tr.setMeta("addToHistory", false);
-          return true;
-        })
-        .run();
     }
   };
 
@@ -118,6 +114,18 @@ export const useRewriteActions = (editor: Editor | null) => {
   };
 
   const dismissError = () => {
+    const { suggestion } = store;
+    if (editor && !editor.isDestroyed && suggestion?.state.status === "error") {
+      const { from, to } = suggestion.selectionRange;
+      editor
+        .chain()
+        .command(({ tr, state }) => {
+          tr.removeMark(from, to, state.schema.marks.pendingMark);
+          tr.setMeta("addToHistory", false);
+          return true;
+        })
+        .run();
+    }
     store.clearSuggestion();
   };
 
